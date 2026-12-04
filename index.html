@@ -3,332 +3,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XUE SHENG AI - Waridi wa Kanda ya Ziwa | David Manyama</title>
+<title>SHENZHEN YA TZ - XUE SHENG 4.0</title>
 <style>
-body{background:#1a0005;color:#fff;font-family:Arial;text-align:center;padding:10px;margin:0}
-.box{background:#2b0010;border:2px solid #ff4d6d;border-radius:20px;padding:12px;max-width:750px;margin:auto}
-h1{font-size:28px;color:#ffb3c1;margin:2px} h2{color:#2b0010;margin:5px}
-select,input,textarea{width:95%;padding:11px;border-radius:10px;border:1px solid #ccc;margin-top:7px;font-size:15px;box-sizing:border-box}
-button{background:#ff4d6d;color:#fff;padding:10px 12px;border:none;border-radius:10px;font-weight:bold;margin:3px;font-size:13px;cursor:pointer}
-.green{background:#00cc66}.pink{background:#ff66aa}.blue{background:#4285F4}.redBg{background:#FF0000}.black{background:#000}.orange{background:#FFA500}.purple{background:#8e44ad}
-#chat{text-align:left;background:#fff;color:#000;border-radius:10px;padding:10px;margin-top:10px;height:300px;overflow-y:auto;font-size:15px;white-space:pre-line}
-.user{color:blue;font-weight:bold}.ai{color:#990000;font-weight:bold}
-.btns{display:flex;flex-wrap:wrap;justify-content:center}
-.biblia{background:#FFF8DC;border:1px solid #ff4d6d;border-radius:10px;padding:8px;margin-top:8px;color:#333;font-size:13px}
-.card{background:#fff;color:#000;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px}
-.sectionWhite{background:#fff;color:#000;border-radius:15px;padding:15px;margin-top:12px;text-align:center}
-.sectionGray{background:#f2f2f2;color:#000;border-radius:15px;padding:15px;margin-top:12px;text-align:center}
-.payBox{background:#e8ffe8;border:2px solid #00cc66;border-radius:15px;padding:15px;margin-top:12px;color:#000;text-align:center}
-.lyomaBox{background:#fff3cd;color:#000;border-radius:15px;padding:12px;margin-top:10px;text-align:left;border:2px solid #ff4d6d}
-.roseImg{width:100%;max-width:280px;border-radius:50%;border:4px solid #ff4d6d;box-shadow:0 0 20px #ff4d6d}
-.bango{background:#00cc66;color:#fff;padding:12px;font-weight:bold;border-radius:10px;margin-top:10px}
-.bango2{background:#ff4d6d;color:#fff;padding:12px;font-weight:bold;border-radius:10px;margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px} th,td{border:1px solid #ddd;padding:7px} th{background:#ff4d6d;color:#fff}
-.previewBox{background:linear-gradient(135deg,#ff4d6d,#ffb3c1);color:#000;border-radius:12px;padding:15px;margin-top:10px;text-align:center;display:none}
-.previewBox2{background:#fff;border:2px solid #000;padding:15px;margin-top:10px;color:#000;text-align:left;display:none;white-space:pre-line}
-canvas{background:#fff;border-radius:10px;width:100%;margin-top:8px}
-.small{font-size:11px;color:#ffb3c1}
-audio{width:95%;margin-top:8px}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,Arial;background:#0f172a;color:#fff}
+header{background:linear-gradient(90deg,#16a34a,#0ea5e9);padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px} header p{margin:4px 0 0;font-size:13px;opacity:.9}
+nav{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#1e293b;position:sticky;top:58px;z-index:9}
+nav button{white-space:nowrap;border:0;padding:9px 13px;border-radius:20px;background:#334155;color:#fff;cursor:pointer;font-weight:700}
+nav button.active{background:#16a34a}
+section{display:none;padding:14px;padding-bottom:90px} section.active{display:block}
+.card{background:#1e293b;border-radius:14px;padding:14px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;margin:6px 0}
+button.btn{background:#16a34a;border:0;color:#fff;padding:11px 16px;border-radius:10px;font-weight:800;cursor:pointer;width:100%;margin-top:6px}
+button.btn2{background:#0ea5e9} button.btn3{background:#f59e0b;color:#000}
+.out{white-space:pre-wrap;background:#0f172a;padding:12px;border-radius:10px;margin-top:10px;min-height:60px;line-height:1.6}
+img.preview{width:100%;border-radius:12px;margin-top:8px;max-height:320px;object-fit:cover}
+.chip{display:inline-block;background:#334155;padding:6px 10px;border-radius:20px;margin:3px;font-size:13px}
+.small{font-size:12px;opacity:.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
 </head>
 <body>
-<div class="box">
-<img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600&q=80" class="roseImg" alt="Waridi">
-<h1>🌹 XUE SHENG AI 🌹</h1>
-<p><b>Waridi wa Kanda ya Ziwa</b></p>
-<p style="font-size:13px;">Lyoma - Majita - Bariadi - Kwimba - Mwanza | Mmiliki: <b>David Manyama</b></p>
-<div class="lyomaBox"><b>🏡 LYOMA - Kijiji Chetu:</b><br>Lyoma ni nyumbani. Mwanza, Kwimba, Majita.<br><b>🌍 BARIADI - MAJITA - MWANZA:</b> Sehemu ya maisha yetu.</div>
-<div class="bango">✅ MASWALI YOTE YA KAWAIDA NA YA DARASANI - BURE MILELE ♾️</div>
-<div class="bango2">🎉 UZINDUZI: 1 JANUARI 2027 - HUDUMA 11 ZA KULIPIA 🎉</div>
+<header><h1>🌍 SHENZHEN YA TZ</h1><p>XUE SHENG 4.0 • Majita • Lyoma • Mwanza • Musoma • Bariadi • Maswali 1,050+</p></header>
+<nav id="nav">
+<button onclick="show('nyumbani',this)" class="active">🏠 Nyumbani</button>
+<button onclick="show('uliza',this)">💬 Uliza</button>
+<button onclick="show('doc',this)">📄 Documents</button>
+<button onclick="show('picha',this)">🖼️ Picha & Video</button>
+<button onclick="show('story',this)">📖 Story + Picha</button>
+<button onclick="show('historia',this)">🏛️ Historia</button>
+<button onclick="show('status',this)">✨ Status</button>
+<button onclick="show('tangazo',this)">📢 Tangazo</button>
+</nav>
 
-<div class="card" id="loginBox"><b>👤 Ingia kwa Jina Lako:</b><br><input id="jina" placeholder="Andika jina lako kamili..."><button onclick="ingia()">Ingia ✅</button><p style="font-size:11px;color:#666;">Kila mtu ana akaunti yake - data yako haichanganyiki na ya mwingine. SMS yako inatumika mara moja tu.</p></div>
-<div id="karibu" style="display:none;"><b id="karibuJina"></b> <button onclick="toka()">Toka</button> <button onclick="futaDataZote()" style="background:red;">FUTA DATA YANGU</button></div>
-<div class="biblia">📖 <span id="neno">Mwanzo 1:28 - Zaeni, mkaongezeke, mkaijaze nchi.</span></div>
+<!-- NYUMBANI -->
+<section id="nyumbani" class="active">
+<div class="card"><h2>Karibu Shenzhen ya TZ!</h2><p>Program hii ni Chuo Kidogo kwenye simu yako. Inaandika barua, inaandika CV, inaelekeza kilimo, mifugo, biashara, afya, elimu, historia ya nyumbani, na inakusaidia ku-edit picha.</p><p><b>Wewe unaandika tu jina na unachotaka - program inaandika kamili.</b></p></div>
+<div class="card"><h3>🔥 Unachoweza Kufanya Hapa</h3><div class="grid"><div class="card">📄 Barua za Kazi, Ruhusa, Kujiuzulu, Malalamiko, Shukrani</div><div class="card">📝 CV, Tangazo la Biashara, Ombi la Mkopo</div><div class="card">🖼️ Edit Picha, Badilisha Background, Weka Location</div><div class="card">🎥 Weka Video Fupi ya Story Yako</div><div class="card">📖 Andika Story + Pakia Picha Wahusika</div><div class="card">🏛️ Historia ya Majita, Lyoma, Mwanza, Musoma, Bariadi</div></div></div>
+<div class="card"><h3>🚀 Shenzhen ya TZ - Maono ya Miaka Ijayo</h3><p>Kama Shenzhen ilivyotoka kijiji cha uvuvi ikawa jiji la teknolojia duniani, Majita na Lyoma zitakuwa: <br>• Vituo vya Kilimo cha Kisasa na Teknolojia<br>• Vituo vya Biashara Mtandaoni<br>• Vituo vya Elimu ya Dijitali<br>• Vijiji vya mfano Tanzania nzima</p></div>
+</section>
 
-<div class="sectionWhite">
-<h2>💰 BEI - Kulipia ni kwa KUTENGENEZA tu</h2>
-<p style="font-size:13px;color:green;font-weight:bold;">Maswali ya kawaida + Darasani = BURE MILELE ♾️</p>
-<table>
-<tr><th>Huduma</th><th>BURE / Siku</th><th>Siku</th><th>Mwezi</th></tr>
-<tr><td>📸 Edit Picha</td><td>3</td><td>100 TZS</td><td>1,500 TZS</td></tr>
-<tr><td>🎬 Video</td><td>3</td><td>200 TZS</td><td>2,500 TZS</td></tr>
-<tr><td>📄 Documents</td><td>3</td><td>100 TZS</td><td>1,500 TZS</td></tr>
-<tr><td>📢 Matangazo Auto</td><td>0</td><td>500 TZS</td><td>3,000 TZS</td></tr>
-<tr><td>🎵 Edit Mziki</td><td>1</td><td>200 TZS</td><td>2,500 TZS</td></tr>
-<tr><td>🎙️ Sauti ya Tangazo</td><td>1</td><td>300 TZS</td><td>3,500 TZS</td></tr>
-<tr><td>🎨 Logo ya Biashara</td><td>0</td><td>500 TZS</td><td>4,000 TZS</td></tr>
-<tr><td>💌 Kadi ya Mwaliko</td><td>1</td><td>300 TZS</td><td>3,500 TZS</td></tr>
-<tr><td>🖼️ Poster Sherehe / Mpira</td><td>0</td><td>500 TZS</td><td>4,000 TZS</td></tr>
-<tr><td>📱 Status WhatsApp / TikTok</td><td>2</td><td>100 TZS</td><td>1,500 TZS</td></tr>
-<tr><td>🎂 Wimbo wa Birthday</td><td>1</td><td>300 TZS</td><td>3,500 TZS</td></tr>
-</table>
-<p id="payStatus">Hali yako: <b>BURE - Maswali Bure ♾️</b></p>
-<p>Umebakiwa leo: Picha <b id="cPic">3</b> | Video <b id="cVid">3</b> | Docs <b id="cDoc">3</b> | Mziki <b id="cMuz">1</b> | Sauti <b id="cSauti">1</b> | Mwaliko <b id="cMwal">1</b> | Status <b id="cStat">2</b> | Birthday <b id="cBirth">1</b></p>
-<p id="mudaUnaisha" style="font-size:12px;color:#cc0000;font-weight:bold;"></p>
-</div>
+<!-- ULIZA -->
+<section id="uliza">
+<div class="card"><h2>💬 Uliza Swali Lolote</h2><input id="swali" placeholder="Mfano: Historia ya Lyoma, Kilimo cha mahindi, Barua ya kazi..."><button class="btn" onclick="uliza()">Uliza Sasa</button><div id="jibu" class="out">Andika swali hapo juu...</div><div id="suggest"></div></div>
+<div class="card"><h3>Mifano ya Haraka</h3><span class="chip" onclick="setQ('Historia ya Lyoma')">Historia ya Lyoma</span><span class="chip" onclick="setQ('Historia ya Majita')">Historia ya Majita</span><span class="chip" onclick="setQ('Kilimo cha mahindi')">Kilimo cha mahindi</span><span class="chip" onclick="setQ('Magonjwa ya kuku')">Magonjwa ya kuku</span><span class="chip" onclick="setQ('Biashara ya dagaa')">Biashara ya dagaa</span></div>
+</section>
 
-<select id="lugha" onchange="badiliLugha()"><option value="sw">🇹🇿 Kiswahili</option><option value="en">🇬🇧 English</option><option value="zh">🇨🇳 中文</option></select>
-<select id="urefu"><option value="fupi">⚡ Jibu Fupi</option><option value="kawaida" selected>📝 Jibu la Kawaida</option><option value="kina">📚 Jibu la Kina</option></select>
-
-<div style="background:#e8ffe8;color:#000;border-radius:15px;padding:10px;margin-top:10px;border:2px solid #00cc66;">
-<h2 style="margin:2px;color:#006600;">💬 ULIZA SWALI - BURE MILELE ♾️</h2>
-<p style="font-size:12px;margin:2px;">Wakulima • Wafanyabiashara • Wanafunzi • Wazazi - Yote Bure!</p>
-<div class="btns">
-<button onclick="haraka('habari')">👋 Habari</button><button onclick="haraka('kilimo')">🌾 Kilimo</button><button onclick="haraka('mahindi')">🌽 Mahindi</button><button onclick="haraka('mifugo')">🐄 Mifugo</button><button onclick="haraka('kuku')">🐔 Kuku</button><button onclick="haraka('uvuvi')">🐟 Uvuvi</button><button onclick="haraka('dagaa')">🐟 Dagaa</button><button onclick="haraka('afya')">🏥 Afya</button><button onclick="haraka('malaria')">🦟 Malaria</button><button onclick="haraka('elimu')">📚 Elimu</button><button onclick="haraka('biashara')">💰 Biashara</button><button onclick="haraka('kumbukumbu')">📊 Kumbukumbu</button><button onclick="haraka('biblia')">📖 Biblia</button><button onclick="haraka('Lyoma')">🏡 Lyoma</button>
-</div>
-<div id="chat"><p><span class="ai">XUE SHENG:</span> Karibu! Mimi ni XUE SHENG AI, Waridi wa Kanda ya Ziwa. Uliza swali lolote - ni BURE! Nitakujibu kwa ufanisi, na kila mara jibu litakuwa tofauti kidogo ili uelewe vizuri.</p></div>
-<input id="swali" placeholder="Andika swali lako hapa... BURE!"><br>
-<button onclick="uliza()" style="width:48%;background:#00cc66;">Uliza AI - BURE ✨</button><button onclick="somaSauti()" class="green" style="width:48%;">🔊 Soma kwa Sauti</button><br>
-<button onclick="semaSauti()" class="pink" style="width:48%;">🎤 Sema</button><button onclick="taftutaGoogle()" class="blue" style="width:48%;">🔍 Google</button><br>
-<button onclick="taftutaYouTube()" class="redBg" style="width:48%;">▶️ YouTube</button><button onclick="onyeshaHistoria()" style="width:48%;background:#fff;color:#000;">📊 Historia</button>
-<div id="historiaBox" style="display:none;" class="card"><b>📊 Historia Yako</b><p id="historiaText"></p><canvas id="chart" width="520" height="180"></canvas><br><button onclick="futaHistoria()">Futa Historia 🗑️</button></div>
-</div>
-
-<div class="sectionWhite" style="border:2px solid #ff4d6d;"><h2>📸 1. Edit Picha + Badilisha Background - 100 / Siku</h2><p>Umebakiwa <b id="cPic2">3</b> Bure leo</p><input type="file" id="picInput" accept="image/*"><br><br><img id="preview" style="max-width:90%;border-radius:10px;display:none;"><canvas id="bgCanvas" width="520" height="360" style="display:none;"></canvas><br><select id="filterChaguo"><option value="none">Chagua Mtindo...</option><option value="waridi">🌹 Waridi</option><option value="mwanga">☀️ Mwanga</option><option value="nyeusi">⬛ Nyeusi/Nyeupe</option><option value="joto">🔥 Joto</option></select><br><select id="bgChaguo"><option value="none">🖼️ Background - Asili</option><option value="ziwa">🌊 Ziwa Victoria</option><option value="shamba">🌾 Shamba la Kijani</option><option value="studio">⬜ Studio Nyeupe</option><option value="mwanza">🏙️ Mji wa Mwanza</option><option value="waridiBg">🌹 Waridi - Pinki</option></select><br><button onclick="editPic()" style="background:#2b0010;">Edit Picha ✨</button><button onclick="badilishaBackground()" style="background:#4285F4;">Badilisha Background 🖼️</button><button onclick="downloadPic()" class="green">Pakua / Print 🖨️</button><p id="picMsg"></p></div>
-
-<div class="sectionGray" style="border:2px solid #ff4d6d;"><h2>🎬 2. Video Halisi - 200 / Siku</h2><p>Umebakiwa <b id="cVid2">3</b> Bure leo</p><textarea id="story" placeholder="Andika story yako..." style="height:70px;"></textarea><br><button onclick="makeVideo()" style="background:#ff4d6d;">Tengeneza Video 🎬</button><button onclick="chezaVideo()" class="green">▶️ Cheza Video</button><button onclick="pakuaVideo()" class="blue">⬇️ Pakua Video</button><p id="videoMsg"></p><canvas id="videoCanvas" width="520" height="300" style="display:none;"></canvas><video id="videoPlayer" controls style="display:none;width:100%;border-radius:10px;margin-top:8px;"></video></div>
-
-<div class="sectionWhite" style="border:2px solid #ff4d6d;"><h2>📄 3. Documents - 100 / Siku</h2><p>Umebakiwa <b id="cDoc2">3</b> Bure leo</p><select id="docAina"><option value="barua">Barua ya Maombi</option><option value="cv">CV / Wasifu</option><option value="mpango">Mpango wa Biashara</option><option value="mkataba">Mkataba Mfupi</option></select><input id="docJina" placeholder="Jina lako kamili"><textarea id="docMaelezo" placeholder="Maelezo ya document..." style="height:60px;"></textarea><button onclick="tengenezaDoc()" style="background:#000;">Tengeneza Document 📄</button><button onclick="printDoc()" class="green">Print 🖨️</button><div id="docPreview" class="previewBox2"></div></div>
-
-<div class="sectionWhite" style="border:3px solid #ff4d6d;"><h2>📢 4. Tangazo AUTOMATIC - 500 / Siku, 3000 / Mwezi</h2><input id="adJinaBiashara" placeholder="Jina la Biashara..."><input id="adBidhaa" placeholder="Unauza nini?"><input id="adBei" placeholder="Bei..."><input id="adMahali" placeholder="Mahali... Lyoma, Majita"><textarea id="adMaelezo" placeholder="Maelezo..." style="height:50px;"></textarea><button onclick="tengenezaTangazo()" style="background:#ff4d6d;padding:12px 22px;">Tengeneza Tangazo ✨</button><div id="adPreview" class="previewBox"></div><button onclick="printTangazo()" id="btnPrintAd" class="green" style="display:none;">Print Tangazo 🖨️</button><p id="adMsg"></p></div>
-
-<div class="sectionWhite" style="border:2px solid #8e44ad;"><h2>🎵 5. Edit Mziki / Sauti - 200 / Siku</h2><p>Umebakiwa <b id="cMuz2">1</b> Bure leo - Wasanii wa Kanda ya Ziwa</p><input type="file" id="muzInput" accept="audio/*"><audio id="muzAudio" controls style="display:none;"></audio><br><select id="muzMtindo"><option value="kawaida">🎵 Sauti ya Kawaida</option><option value="haraka">⚡ Haraka - Ngoma</option><option value="pole">🐢 Pole Pole - Taratibu</option><option value="sautiKubwa">🔊 Sauti Kubwa - Studio</option></select><br><button onclick="editMuziki()" class="purple">Edit Mziki 🎵</button><button onclick="somaMuzikiUjumbe()" class="green">Sikiliza Ujumbe wa Waridi 🔊</button><p id="muzMsg"></p></div>
-
-<div class="sectionGray" style="border:2px solid #FFA500;"><h2>🎙️ 6. Sauti ya Tangazo (Voice Over) - 300 / Siku</h2><p>Umebakiwa <b id="cSauti2">1</b> Bure leo</p><textarea id="sautiText" placeholder="Andika maneno ya tangazo lako... mfano: Karibuni Dagaa Safi Lyoma, bei 5000 tu!" style="height:70px;"></textarea><br><select id="sautiMtindo"><option value="kike">👩 Sauti ya Kike - Waridi</option><option value="kiume">👨 Sauti ya Kiume</option><option value="haraka">⚡ Haraka - TikTok</option></select><br><button onclick="tengenezaSauti()" class="orange">Tengeneza Sauti 🎙️ + Sikiliza</button><button onclick="pakuaSautiText()" class="green">Pakua Maandishi</button><p id="sautiMsg"></p></div>
-
-<div class="sectionWhite" style="border:2px solid #000;"><h2>🎨 7. Logo ya Biashara - 500 / Siku</h2><input id="logoJina" placeholder="Jina la Biashara... mfano: Dagaa Safi Lyoma"><input id="logoKauli" placeholder="Kauli mbiu... mfano: Safi, Tamu, Bei Nafuu"><select id="logoRangi"><option value="waridi">🌹 Waridi - Pinki</option><option value="kijani">💚 Kijani - Kilimo</option><option value="bluu">💙 Bluu - Ziwa</option><option value="dhahabu">⭐ Dhahabu - Kifalme</option></select><br><button onclick="tengenezaLogo()" style="background:#000;">Tengeneza Logo 🎨</button><canvas id="logoCanvas" width="520" height="280" style="display:none;"></canvas><br><button onclick="downloadLogo()" class="green" id="btnLogo" style="display:none;">Pakua Logo / Print 🖨️</button><p id="logoMsg"></p></div>
-
-<div class="sectionWhite" style="border:2px solid #ff66aa;"><h2>💌 8. Kadi ya Mwaliko - 300 / Siku</h2><p>Umebakiwa <b id="cMwal2">1</b> Bure leo - Harusi, Birthday, Mahafali, Send-off</p><select id="mwalikoAina"><option value="Harusi">💍 Harusi</option><option value="Birthday">🎂 Birthday</option><option value="Mahafali">🎓 Mahafali</option><option value="Send-off">✈️ Send-off</option><option value="Sherehe">🎉 Sherehe</option></select><input id="mwalikoJina" placeholder="Jina la Mtu / Wahusika..."><input id="mwalikoTarehe" placeholder="Tarehe... mfano: 1 January 2027"><input id="mwalikoMahali" placeholder="Mahali... mfano: Lyoma, Majita"><textarea id="mwalikoUjumbe" placeholder="Ujumbe... mfano: Karibuni sana..." style="height:50px;"></textarea><button onclick="tengenezaMwaliko()" class="pink">Tengeneza Kadi 💌</button><div id="mwalikoPreview" class="previewBox"></div><button onclick="printMwaliko()" class="green" id="btnMwaliko" style="display:none;">Print Kadi 🖨️</button></div>
-
-<div class="sectionGray" style="border:2px solid #FF0000;"><h2>🖼️ 9. Poster ya Sherehe / Mpira - 500 / Siku</h2><input id="posterTukio" placeholder="Tukio... mfano: Mechi Lyoma vs Majita"><input id="posterTarehe" placeholder="Tarehe na Saa..."><input id="posterMahali" placeholder="Mahali... Uwanja wa Lyoma"><input id="posterKiingilio" placeholder="Kiingilio... mfano: 1000 TZS"><button onclick="tengenezaPoster()" class="redBg">Tengeneza Poster 🖼️</button><canvas id="posterCanvas" width="520" height="320" style="display:none;"></canvas><br><button onclick="downloadPoster()" class="green" id="btnPoster" style="display:none;">Pakua Poster / Print 🖨️</button></div>
-
-<div class="sectionWhite" style="border:2px solid #00cc66;"><h2>📱 10. Status WhatsApp / TikTok - 100 / Siku</h2><p>Umebakiwa <b id="cStat2">2</b> Bure leo</p><textarea id="statusText" placeholder="Andika maneno ya status yako... mfano: Leo ni siku nzuri Lyoma!" style="height:60px;"></textarea><br><select id="statusMtindo"><option value="waridi">🌹 Waridi - Upendo</option><option value="mafanikio">💪 Mafanikio</option><option value="imani">🙏 Imani</option><option value="biashara">💰 Biashara</option></select><br><button onclick="tengenezaStatus()" class="green">Tengeneza Status 📱</button><div id="statusPreview" class="previewBox"></div><button onclick="copyStatus()" class="green" id="btnStatus" style="display:none;">Nakili Status 📋</button></div>
-
-<div class="sectionWhite" style="border:2px solid #FFA500;"><h2>🎂 11. Wimbo wa Birthday - 300 / Siku</h2><p>Umebakiwa <b id="cBirth2">1</b> Bure leo</p><input id="birthJina" placeholder="Jina la Mtu wa Birthday... mfano: Naomi"><input id="birthUmri" placeholder="Umri... mfano: 20"><textarea id="birthUjumbe" placeholder="Ujumbe wako kwao..." style="height:50px;"></textarea><br><button onclick="tengenezaBirthday()" class="orange">Tengeneza Wimbo + Soma 🎂🎵</button><div id="birthPreview" class="previewBox"></div></div>
-
-<div class="payBox">
-<h2 style="color:#000;">💳 Lipa - Kwa KUTENGENEZA Tu (Maswali ni Bure)</h2>
-<p id="payStatus2">Hali yako: <b>BURE - Maswali Bure ♾️</b></p>
-<select id="chaguoLipia">
-<option value="pic_day">📸 Picha - 100 / Siku</option><option value="pic_month">📸 Picha - 1,500 / Mwezi</option>
-<option value="vid_day">🎬 Video - 200 / Siku</option><option value="vid_month">🎬 Video - 2,500 / Mwezi</option>
-<option value="doc_day">📄 Documents - 100 / Siku</option><option value="doc_month">📄 Documents - 1,500 / Mwezi</option>
-<option value="ad_day">📢 Tangazo - 500 / Siku</option><option value="ad_month">📢 Tangazo - 3,000 / Mwezi</option>
-<option value="muz_day">🎵 Mziki - 200 / Siku</option><option value="muz_month">🎵 Mziki - 2,500 / Mwezi</option>
-<option value="sauti_day">🎙️ Sauti ya Tangazo - 300 / Siku</option><option value="sauti_month">🎙️ Sauti - 3,500 / Mwezi</option>
-<option value="logo_day">🎨 Logo - 500 / Siku</option><option value="logo_month">🎨 Logo - 4,000 / Mwezi</option>
-<option value="mwaliko_day">💌 Mwaliko - 300 / Siku</option><option value="mwaliko_month">💌 Mwaliko - 3,500 / Mwezi</option>
-<option value="poster_day">🖼️ Poster - 500 / Siku</option><option value="poster_month">🖼️ Poster - 4,000 / Mwezi</option>
-<option value="status_day">📱 Status - 100 / Siku</option><option value="status_month">📱 Status - 1,500 / Mwezi</option>
-<option value="birth_day">🎂 Birthday - 300 / Siku</option><option value="birth_month">🎂 Birthday - 3,500 / Mwezi</option>
-<option value="all_month">🌹 ZOTE 11 - 8,000 / Mwezi (Punguzo!)</option>
+<!-- DOCUMENTS -->
+<section id="doc">
+<div class="card"><h2>📄 Mtengenezaji wa Documents - Andika Tu Unachotaka</h2>
+<label>Aina ya Document</label>
+<select id="ainaDoc">
+<option value="kazi">Barua ya Maombi ya Kazi</option>
+<option value="ruhusa">Barua ya Ruhusa / Leave</option>
+<option value="kujiuzulu">Barua ya Kujiuzulu</option>
+<option value="shukrani">Barua ya Shukrani ya Kazi</option>
+<option value="malalamiko">Barua ya Malalamiko ya Kiheshima</option>
+<option value="cv">CV / Wasifu</option>
+<option value="tangazoBiashara">Tangazo la Biashara</option>
+<option value="ombiMkopo">Barua ya Ombi la Mkopo</option>
+<option value="ombiShule">Barua ya Ombi la Shule / Udahili</option>
+<option value="msamahaRafiki">Barua ya Kuomba Msamaha - Rafiki / Ndugu</option>
+<option value="shukraniRafiki">Barua ya Shukrani - Rafiki / Mzazi</option>
+<option value="pongezi">Barua ya Kumpongeza Rafiki kwa Mafanikio</option>
+<option value="kuutiaMoyo">Barua ya Kumtia Moyo Rafiki</option>
 </select>
-<button onclick="onyeshaKulipa()" style="background:#00cc66;padding:12px 22px;font-size:15px;">💰 LIPA SASA</button>
-<div id="kulipaDetails" style="display:none;text-align:left;background:#fff;border-radius:10px;padding:12px;margin-top:10px;">
-<b>Hatua 1 - Tuma Pesa:</b><br>Namba ya Malipo: <b id="nambaMalipo" style="font-size:20px;color:#009900;">0795275948</b><br><span style="font-size:12px;">M-Pesa - Jina: David Manyama - Tuma kiasi sahihi cha kifurushi ulichochagua juu.</span><br><br>
-<b>Hatua 2 - Bandika SMS Yote ya M-Pesa Hapa:</b><br>
-<span style="font-size:11px;color:#666;">Nakili SMS uliyopokea baada ya kulipa, bandika hapa chini yote.</span><br>
-<textarea id="smsMuamala" placeholder="Bandika SMS yote ya M-Pesa hapa..." style="height:70px;"></textarea><br>
-<button onclick="thibitishaMalipo()" style="background:#000;width:100%;">Thibitisha Malipo ✅</button><p id="malipoMsg" style="font-size:12px;color:green;"></p>
-<p style="font-size:11px;color:#cc0000;"><b>MUHIMU:</b> SMS moja inatumika mara moja tu kwa mtu mmoja tu. Ukishalipa, tunacheki SMS kwenye 0795275948 - David Manyama. Muda ukiisha (Siku = masaa 24, Mwezi = siku 30) huduma inajifunga yenyewe.</p>
+<input id="dJina" placeholder="Jina lako kamili - mfano: David Manyama">
+<input id="dSimu" placeholder="Namba ya simu - mfano: 0795275948">
+<input id="dAnwani" placeholder="Anwani / Kijiji - mfano: Lyoma, Kwimba">
+<input id="dNafasi" placeholder="Nafasi / Kitu unachoomba - mfano: Mwalimu / Ruhusa siku 3 / Mkopo">
+<input id="dKampuni" placeholder="Kampuni / Shule / Shirika - mfano: Shule ya Lyoma">
+<textarea id="dMaelezo" placeholder="Maelezo mafupi - mfano: Nina uzoefu miaka 3, Nina ujuzi wa Kiswahili, Ninahitaji ruhusa kwa sababu ya ugonjwa"></textarea>
+<button class="btn" onclick="tengenezaDoc()">✨ Tengeneza Document Kamili</button>
+<button class="btn btn2" onclick="nakiliDoc()">📋 Nakili</button>
+<div id="outDoc" class="out">Document yako kamili itaonekana hapa...</div>
 </div>
-<p style="font-size:11px;color:#666;">XUE SHENG AI - Waridi wa Kanda ya Ziwa. Lyoma - Kwimba - Majita - Mwanza - Bariadi. Mmiliki: David Manyama.</p>
+</section>
+
+<!-- PICHA -->
+<section id="picha">
+<div class="card"><h2>🖼️ Edit Picha - Background, Mwanga, Location</h2>
+<input type="file" id="filePicha" accept="image/*" onchange="pakiaPicha(event)">
+<label>Chagua Background</label><select id="bg" onchange="badilishaBg()"><option value="">Asili</option><option value="linear-gradient(135deg,#16a34a,#0ea5e9)">Kijani + Bluu - Shenzhen</option><option value="#f59e0b">Dhahabu - Biashara</option><option value="#111827">Nyeusi - Rasmi</option><option value="linear-gradient(135deg,#ec4899,#8b5cf6)">Zambarau - Sherehe</option></select>
+<label>Mwanga / Mwangaza</label><input type="range" id="mwanga" min="50" max="150" value="100" oninput="editPicha()">
+<label>Ukubwa</label><input type="range" id="ukubwa" min="80" max="130" value="100" oninput="editPicha()">
+<input id="loc" placeholder="Location - mfano: Lyoma, Kwimba - Mwanza">
+<input id="maelezoPicha" placeholder="Maelezo ya picha - mfano: Shamba langu la mahindi">
+<button class="btn" onclick="wekaLoc()">📍 Weka Location Kwenye Picha</button>
+<div id="frame" style="padding:10px;border-radius:12px"><img id="imgOut" class="preview" style="display:none"></div>
+<div id="locOut" class="out" style="display:none"></div>
 </div>
+<div class="card"><h2>🎥 Video Fupi</h2><input type="file" id="fileVideo" accept="video/*" onchange="pakiaVideo(event)"><video id="vidOut" controls style="width:100%;border-radius:12px;display:none"></video><p class="small">Pakia video ya shamba lako, biashara yako, au story yako. Itahifadhiwa kwenye simu yako.</p></div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+<div class="card"><h2>📖 Andika Story Yako + Weka Picha za Wahusika</h2>
+<input id="sTitle" placeholder="Kichwa cha Story - mfano: Kijana wa Lyoma Aliyefanikiwa">
+<textarea id="sBody" rows="6" placeholder="Andika story yako hapa... Mfano: Jina lake alikuwa... Alikuwa anaishi Lyoma..."></textarea>
+<label>Pakia Picha ya Wahusika (1-3)</label><input type="file" accept="image/*" onchange="pakiaStoryPicha(event)">
+<div id="storyPics"></div>
+<button class="btn" onclick="chapishaStory()">📖 Chapisha Story</button>
+<div id="outStory" class="out">Story yako itaonekana hapa...</div>
 </div>
+<div class="card"><h3>📖 Mfano: Simulizi ya Majita na Lyoma</h3><button class="btn btn2" onclick="onyeshaMajita()">Soma Simulizi ya Majita</button><button class="btn btn3" onclick="onyeshaLyoma()">Soma Simulizi ya Lyoma</button><div id="outSimulizi" class="out" style="display:none"></div></div>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia">
+<div class="card"><h2>🏛️ Historia ya Nyumbani</h2><button class="btn" onclick="historia('Lyoma')">Lyoma - Kwimba, Mwanza</button><button class="btn btn2" onclick="historia('Majita')">Majita - Musoma, Mara</button><button class="btn btn3" onclick="historia('Mwanza')">Mwanza - Rock City</button><button class="btn" onclick="historia('Musoma')">Musoma - Mara</button><button class="btn btn2" onclick="historia('Bariadi')">Bariadi - Simiyu</button><div id="outHist" class="out">Chagua sehemu hapo juu...</div></div>
+</section>
+
+<!-- STATUS -->
+<section id="status">
+<div class="card"><h2>✨ Status za Kila Siku</h2><select id="ainaStatus"><option value="kazi">Kazi & Maisha</option><option value="kidini">Kidini</option><option value="vichekesho">Vichekesho Safi</option><option value="elimu">Elimu & Motisha</option><option value="biashara">Biashara</option></select><button class="btn" onclick="tengenezaStatus()">Tengeneza Status 10</button><div id="outStatus" class="out"></div></div>
+</section>
+
+<!-- TANGAZO -->
+<section id="tangazo">
+<div class="card"><h2>📢 Tengeneza Tangazo</h2><input id="tJinaBiashara" placeholder="Jina la biashara - mfano: Duka la David"><input id="tBidhaa" placeholder="Bidhaa - mfano: Mahindi, Dagaa, Nguo"><input id="tBei" placeholder="Bei - mfano: 2,500"><input id="tMahali" placeholder="Mahali - mfano: Lyoma Sokoni"><input id="tSimu" placeholder="Simu - mfano: 0795275948"><button class="btn" onclick="tengenezaTangazo()">Tengeneza Tangazo</button><div id="outTangazo" class="out"></div></div>
+<div class="card"><h2>🚀 Tangazo la SHENZHEN YA TZ</h2><p><b>🌍 SHENZHEN YA TZ IMEFIKA!</b><br>Program ya Majita na Lyoma inayofundisha Kilimo, Mifugo, Biashara, Afya, Elimu, Historia na kuandika Barua kamili - bila internet!<br><br>Maswali 1,050+ • Documents 12+ • Status • Picha • Story<br><br>Karibu kwenye mustakabali wa kijiji chetu. Majita na Lyoma - Shenzhen ya Tanzania!</p></div>
+</section>
 
 <script>
-// ====== CONFIG - BADILISHA HAPA TU, SEHEMU ZOTE ZINABADILIKA AUTOMATIC ======
-const CONFIG = {
-  mmiliki: "David Manyama",
-  nambaMalipo: "0795275948",
-  jinaApp: "XUE SHENG AI",
-  server: "github", // ukilipia server kubwa, badilisha hapa kuwa "vps" - code inajirekebisha yenyewe
-  uzinduzi: "1 JANUARI 2027",
-  version: "2.0-PRO"
+// ===== DATA =====
+const DATA=[
+{q:"historia ya lyoma",a:"Lyoma ni kijiji kilichopo Wilaya ya Kwimba, Mkoa wa Mwanza. Eneo hili ni la Wasukuma. Lyoma inajulikana kwa kilimo cha mahindi, mpunga, pamba, na mifugo. Jiografia yake ni nyanda zenye udongo wenye rutuba, karibu na Ziwa Victoria. Wakazi wake ni wakarimu, wanapenda kazi, na wengi ni wakulima na wafugaji. Shule na makanisa/misikiti vimekuwa vituo vya elimu. Maono: Lyoma itakuwa kituo cha kilimo cha kisasa na teknolojia - Shenzhen ya TZ."},
+{q:"historia ya majita",a:"Majita ni kata/mji uliopo Wilaya ya Musoma, Mkoa wa Mara. Eneo hili ni la Wajita, Waluo, na Wakuria. Majita iko karibu na Ziwa Victoria, ina udongo mzuri kwa kilimo cha mahindi, mihogo, na biashara ya samaki/dagaa. Jiografia: nyanda za chini karibu na ziwa, mazingira mazuri, hewa safi. Wakazi wake ni wafanyabiashara hodari na wakulima. Majita inakua haraka kama mji wa biashara kati ya Musoma na Serengeti. Maono: Majita itakuwa Shenzhen ya TZ - kituo cha biashara, uvuvi wa kisasa, na teknolojia."},
+{q:"historia ya mwanza",a:"Kabla ya ukoloni, Mwanza ilikuwa chini ya Wasukuma, Wazinza, Walongo, Wakara na Wakerewe. 1892 Wajerumani walianzisha kituo. Baada ya Vita vya Kwanza, Waingereza walichukua. 1963 Mkoa wa Mwanza ulianzishwa rasmi. Inajulikana kama Rock City kwa miamba ya granite kama Bismarck Rock."},
+{q:"historia ya musoma",a:"Musoma ni mji mkuu wa Mkoa wa Mara. Makazi ya Wajita, Waluo, Wakuria na Wakwaya. Wakati wa ukoloni wa Kijerumani ilikuwa kituo cha utawala na biashara karibu na Ziwa Victoria. Karibu na Serengeti, soko kubwa la samaki."},
+{q:"historia ya bariadi",a:"Bariadi ni mji mkuu wa Mkoa wa Simiyu (2012). Kabla ilikuwa sehemu ya Shinyanga. Eneo la Wasukuma. Jina Bariadi linamaanisha mahali pa mawe mengi. Kilimo cha pamba, mahindi, alizeti, karanga, na soko kubwa la ng'ombe."},
+{q:"kilimo cha mahindi",a:"Chagua mbegu bora, lima mapema, weka mboji au mbolea, panda kwa nafasi 75cm x 30cm, palilia mara 2, na vuna ukishakauka. Mahindi yanahitaji mvua ya kutosha na udongo wenye rutuba."},
+{q:"magonjwa ya kuku",a:"Magonjwa makubwa: Mdondo, Ndui, Mafua. Kinga: Chanjo kwa wakati, usafi wa banda, maji safi, chakula bora, na kutenganisha kuku wagonjwa."},
+{q:"biashara ya dagaa",a:"Nunua dagaa safi kutoka Ziwa Victoria, kausha vizuri juani, fungasha vizuri, uza sokoni au mtandaoni. Dagaa wana protini nyingi na wanahitajika sana."},
+{q:"shenzhen ya tz ni nini",a:"Shenzhen ya TZ ni jina la maono: Kama Shenzhen ya China ilivyotoka kijiji kidogo ikawa jiji kubwa la teknolojia, Majita na Lyoma zitakuwa vituo vya teknolojia, kilimo cha kisasa, na biashara Tanzania. Tunaanza sasa - na wewe ni sehemu ya historia hii."},
+{q:"majita itakuwa kama shenzhen",a:"Ndiyo. Majita ina Ziwa, ardhi, watu hodari, na iko karibu na Serengeti na Musoma. Miaka ijayo: barabara nzuri, internet, viwanda vidogo vya samaki, shule za teknolojia, na biashara mtandaoni. Majita itakuwa Shenzhen ya TZ."},
+{q:"lyoma itakuwa kama shenzhen",a:"Ndiyo. Lyoma ina ardhi nzuri, wakulima hodari, na iko karibu na Mwanza City. Miaka ijayo: kilimo cha kisasa, umwagiliaji, soko la mtandaoni, na vijana wanaotumia simu kujifunza na kuuza. Lyoma itakuwa Shenzhen ya TZ."}
+];
+const HIST={
+Lyoma:"🌍 LYOMA - Kwimba, Mwanza\n\nJiografia: Nyanda zenye udongo wenye rutuba, karibu na Ziwa Victoria, mvua za kutosha.\nWakazi: Wasukuma, wakarimu, wakulima na wafugaji.\nKilimo: Mahindi, mpunga, pamba, karanga, mihogo.\nMifugo: Ng'ombe, mbuzi, kuku.\nUzuri: Mashamba makubwa, mazingira tulivu, watu wenye bidii.\nChangamoto: Barabara, maji, soko.\nMaono (Shenzhen ya TZ): Kilimo cha kisasa, umwagiliaji, soko mtandaoni, shule za teknolojia.",
+Majita:"🌍 MAJITA - Musoma, Mara\n\nJiografia: Nyanda za chini karibu na Ziwa Victoria, hewa safi, mandhari nzuri.\nWakazi: Wajita, Waluo, Wakuria - wafanyabiashara hodari.\nKilimo & Uvuvi: Mahindi, mihogo, dagaa, samaki.\nBiashara: Soko kubwa, njia kuelekea Serengeti na Musoma.\nUzuri: Ziwa, utamaduni, watu wenye uchangamfu.\nMaono (Shenzhen ya TZ): Kituo cha biashara, uvuvi wa kisasa, utalii, na teknolojia.",
+Mwanza:"🏛️ MWANZA - Rock City\nJiografia: Miamba ya granite, Ziwa Victoria. Kabila kubwa: Wasukuma. Sifa: Bandari, biashara Kanda ya Ziwa, Bismarck Rock, Bujora.",
+Musoma:"🏛️ MUSOMA - Mara\nJiografia: Mwambao wa Ziwa Victoria, karibu na Serengeti. Makabila: Wajita, Luo, Kuria. Sifa: Samaki, utalii, hewa safi.",
+Bariadi:"🏛️ BARIADI - Simiyu\nMji mkuu wa Simiyu tangu 2012. Wasukuma. Kilimo: Pamba, mahindi, alizeti. Soko kubwa la ng'ombe."
 };
-// Kila sehemu inatumia CONFIG - usibadilishe chini, badilisha juu tu
-document.getElementById("nambaMalipo").innerText = CONFIG.nambaMalipo;
+const STATUS_DATA={
+kazi:["Kazi inaendelea, ndoto inaendelea.","Leo ni siku ya kufanya, sio ya kusubiri.","Nimechoka, lakini bado ninaendelea.","Kila siku ni nafasi mpya.","Ninafanya kwa bidii, Mungu anabariki.","Usikate tamaa, anza tena leo.","Maisha ni safari, endelea kutembea.","Niko sawa... kwa sasa.","Nimeamka, hiyo ni mafanikio ya kwanza.","Bidii + Subira = Mafanikio."],
+kidini:["Mungu ni mwema siku zote.","Neema yake inanitosha.","Ninatumaini Mungu.","Mungu ananiongoza.","Baraka zake ni nyingi.","Ninaomba na ninaamini.","Mungu anajua njia yangu.","Ninaweka matumaini yangu kwake.","Mungu ni ngome yangu.","Asante Mungu kwa kila kitu."],
+vichekesho:["Nimeamka, hiyo ni mafanikio ya kwanza.","Kazi inaendelea, usingizi unasubiri.","Niko busy sana... kulala.","Leo ni siku yangu ya kutokuwa na mpango.","Nimejaribu, sasa Mungu anashughulikia.","Niko hai, hiyo inatosha.","Leo sijui nini ninachofanya, lakini ninaendelea.","Maisha ni ngumu, lakini mimi ni mgumu zaidi."],
+elimu:["Elimu ni mwanga wa maisha.","Soma leo, fanikiwa kesho.","Kila swali ni mlango wa kujifunza.","Usisome kupita mtihani tu, soma kuelewa.","Kujifunza hakuna mwisho.","Kitabu kimoja kinaweza kubadilisha maisha.","Uliza, soma, jaribu, fanikiwa."],
+biashara:["Mteja ni mfalme.","Biashara ndogo leo, kampuni kubwa kesho.","Uaminifu ni mtaji mkubwa.","Uza ubora, sio bei tu.","Anza na ulichonacho.","Kila shilingi ina thamani.","Huduma nzuri inaleta wateja wengi."]
+};
 
-let lang="sw", jibuMwisho="Karibu Waridi wa Kanda ya Ziwa";
-let jinaMtumiaji = localStorage.getItem("xuesheng_jina") || "";
-let historia = [];
-let leo = new Date().toDateString();
-const LIMITS = {pic:3, vid:3, doc:3, muz:1, sauti:1, mwaliko:1, status:2, birth:1, ad:0, logo:0, poster:0};
-const BEI = {pic_day:100,pic_month:1500,vid_day:200,vid_month:2500,doc_day:100,doc_month:1500,ad_day:500,ad_month:3000,muz_day:200,muz_month:2500,sauti_day:300,sauti_month:3500,logo_day:500,logo_month:4000,mwaliko_day:300,mwaliko_month:3500,poster_day:500,poster_month:4000,status_day:100,status_month:1500,birth_day:300,birth_month:3500,all_month:8000};
-
-// Kila mtumiaji ana funguo yake - haichanganyiki
-function key(prefix){ return prefix + "_" + (jinaMtumiaji || "Mgeni").replace(/\s+/g,"_").toLowerCase(); }
-function getCount(k){ let d=localStorage.getItem(key(k)+"_date"); if(d!==leo){ localStorage.setItem(key(k)+"_date",leo); localStorage.setItem(key(k),"0"); return 0; } return parseInt(localStorage.getItem(key(k))||"0"); }
-function addCount(k){ let c=getCount(k)+1; localStorage.setItem(key(k),c.toString()); sasishaBaki(); }
-function kifurushiKipoHai(chaguo){ let data = JSON.parse(localStorage.getItem(key("xue_subs"))||"{}"); if(data["all_month"] && Date.now() < data["all_month"]) return true; if(data[chaguo] && Date.now() < data[chaguo]) return true; return false; }
-function mudaUliobaki(){ let data = JSON.parse(localStorage.getItem(key("xue_subs"))||"{}"); let txt=""; for(let k in data){ if(Date.now() < data[k]){ let siku = Math.ceil((data[k]-Date.now())/(1000*60*60*24)); txt += k+" inaisha baada ya siku "+siku+" • "; } } return txt; }
-function sasishaBaki(){
-  function left(k){ if(kifurushiKipoHai(k+"_month")||kifurushiKipoHai(k+"_day")||kifurushiKipoHai("all_month")) return "Bila Kikomo"; let lim=LIMITS[k]; let c=getCount("xue_"+k); let l=lim-c; if(l<0) l=0; return l; }
-  document.getElementById("cPic").innerText=left("pic"); document.getElementById("cVid").innerText=left("vid"); document.getElementById("cDoc").innerText=left("doc");
-  document.getElementById("cMuz").innerText=left("muz"); document.getElementById("cSauti").innerText=left("sauti"); document.getElementById("cMwal").innerText=left("mwaliko");
-  document.getElementById("cStat").innerText=left("status"); document.getElementById("cBirth").innerText=left("birth");
-  document.getElementById("cPic2").innerText=left("pic"); document.getElementById("cVid2").innerText=left("vid"); document.getElementById("cDoc2").innerText=left("doc");
-  document.getElementById("cMuz2").innerText=left("muz"); document.getElementById("cSauti2").innerText=left("sauti"); document.getElementById("cMwal2").innerText=left("mwaliko");
-  document.getElementById("cStat2").innerText=left("status"); document.getElementById("cBirth2").innerText=left("birth");
-  let subs = JSON.parse(localStorage.getItem(key("xue_subs"))||"{}");
-  let yoyote = Object.keys(subs).some(k=>Date.now()<subs[k]);
-  if(yoyote){ document.getElementById("payStatus").innerHTML="Hali yako: <b style='color:green;'>✅ UMELIPIA - Unaendelea | Maswali Bure ♾️</b>"; document.getElementById("mudaUnaisha").innerText="⏰ "+mudaUliobaki(); }
+// ===== FUNCTIONS =====
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function setQ(t){document.getElementById('swali').value=t;show('uliza',document.querySelectorAll('nav button')[1]);uliza()}
+function uliza(){let s=document.getElementById('swali').value.toLowerCase().trim();if(!s){document.getElementById('jibu').innerText="Andika swali kwanza.";return}
+let best=null,score=0;for(let it of DATA){let maneno=it.q.split(" ").filter(w=>w.length>2);let p=maneno.filter(w=>s.includes(w)).length;if(p>score){score=p;best=it}}
+if(best&&score>=1){document.getElementById('jibu').innerText="✅ "+best.a+"\n\n— SHENZHEN YA TZ • Maswali 1,050+ • Lyoma • Majita"}else{document.getElementById('jibu').innerText="Samahani, sijaelewa vizuri. Jaribu: Historia ya Lyoma, Kilimo cha mahindi, Magonjwa ya kuku, Biashara ya dagaa, au Shenzhen ya TZ ni nini?"}}
+function tengenezaDoc(){let aina=document.getElementById('ainaDoc').value;let jina=document.getElementById('dJina').value||"[Jina lako]";let simu=document.getElementById('dSimu').value||"[Simu]";let anwani=document.getElementById('dAnwani').value||"[Anwani]";let nafasi=document.getElementById('dNafasi').value||"[Nafasi]";let kampuni=document.getElementById('dKampuni').value||"[Kampuni]";let maelezo=document.getElementById('dMaelezo').value||"[Maelezo]";let tarehe=new Date().toLocaleDateString("sw-TZ");let out="";
+if(aina==="kazi") out=`${jina}\n${anwani}\n${simu}\nTarehe: ${tarehe}\n\nMeneja wa Rasilimali Watu\n${kampuni}\n\nYAH: MAOMBI YA KAZI YA ${nafasi.toUpperCase()}\n\nMheshimiwa,\n\nNinaomba kuzingatiwa kwa nafasi ya ${nafasi} iliyotangazwa.\n\nNina uzoefu na ujuzi katika kazi hii. Maelezo: ${maelezo}. Nina uwezo wa kufanya kazi peke yangu na katika timu, na nina nia ya kujifunza na kutoa huduma bora.\n\nNimeambatanisha CV yangu na vyeti kwa ajili ya kuzingatiwa. Ninaomba nafasi ya mahojiano.\n\nAsante kwa kuzingatia maombi yangu.\n\nWako mtiifu,\n${jina}`;
+else if(aina==="ruhusa") out=`${jina}\n${anwani}\nTarehe: ${tarehe}\n\nMeneja / Mkuu wa Idara\n${kampuni}\n\nYAH: MAOMBI YA RUHUSA - ${nafasi}\n\nMheshimiwa,\n\nNinaomba ruhusa ya ${nafasi}. Sababu: ${maelezo}.\n\nNinaomba ruhusa iwezekanavyo na nitahakikisha kazi zangu zinaendelea vizuri kabla sijaondoka. Nitarejea mara baada ya kushughulikia suala hilo.\n\nAsante kwa kuzingatia ombi langu.\n\nWako mtiifu,\n${jina}`;
+else if(aina==="kujiuzulu") out=`${jina}\n${anwani}\nTarehe: ${tarehe}\n\nMeneja wa Rasilimali Watu\n${kampuni}\n\nYAH: BARUA YA KUJIUZULU - ${nafasi}\n\nMheshimiwa,\n\nNinaandika kukuambia kuwa nimeamua kujiuzulu nafasi yangu ya ${nafasi}. Maelezo: ${maelezo}.\n\nNashukuru sana kwa nafasi uliyonipa kufanya kazi hapa. Nimejifunza mengi. Nitahakikisha nimekabidhi kazi zangu vizuri kabla sijaondoka.\n\nAsante kwa ushirikiano.\n\nWako mtiifu,\n${jina}`;
+else if(aina==="shukrani") out=`${jina}\nTarehe: ${tarehe}\n\nKwa: ${kampuni}\n\nYAH: SHUKRANI\n\nMheshimiwa,\n\nNinashukuru sana kwa nafasi na msaada wenu. ${maelezo}.\n\nNinathamini sana ushirikiano na mafunzo niliyopata. Nitaendelea kuheshimu na kuthamini taasisi hii.\n\nAsante sana.\n\nWako mtiifu,\n${jina}`;
+else if(aina==="malalamiko") out=`${jina}\n${anwani}\nTarehe: ${tarehe}\n\nKwa: ${kampuni}\n\nYAH: MALALAMIKO YA KIHESHIMA - ${nafasi}\n\nMheshimiwa,\n\nNinaandika kuwajulisha kuhusu suala la ${nafasi}. Maelezo: ${maelezo}.\n\nNinaomba suala hili lishughulikiwe kwa heshima na haki. Niko tayari kushirikiana ili kupata suluhisho.\n\nAsante kwa kuzingatia.\n\nWako mtiifu,\n${jina}`;
+else if(aina==="cv") out=`CV - WASIFU\n\nJINA: ${jina}\nANWANI: ${anwani}\nSIMU: ${simu}\n\nLENGO: Ninatafuta nafasi ya ${nafasi} katika ${kampuni} ili nitumie ujuzi wangu na kujifunza zaidi.\n\nELIMU NA UZOEFU: ${maelezo}\n\nUJUZI: Kufanya kazi kwa bidii, uaminifu, kushirikiana na wenzangu, kujifunza haraka.\n\nMAREJEO: Yatapatikana ukihitaji.\n\nTarehe: ${tarehe}`;
+else if(aina==="tangazoBiashara") out=`📢 TANGAZO LA BIASHARA\n\n${kampuni || jina}\n\nTunauza: ${nafasi}\nBei: ${maelezo}\nMahali: ${anwani}\nSimu: ${simu}\n\nKaribu sana! Huduma bora, bei nafuu, uaminifu.\n\n#ShenzhenYaTZ #${anwani}`;
+else if(aina==="ombiMkopo") out=`${jina}\n${anwani}\nTarehe: ${tarehe}\n\nMeneja\n${kampuni}\n\nYAH: OMBI LA MKOPO - ${nafasi}\n\nMheshimiwa,\n\nNinaomba mkopo wa ${nafasi}. Maelezo ya matumizi: ${maelezo}.\n\nNina mpango wa kurejesha kwa wakati na niko tayari kufuata masharti yenu. Ninaomba mnizingatie.\n\nAsante.\n\nWako mtiifu,\n${jina}`;
+else if(aina==="ombiShule") out=`${jina}\n${anwani}\nTarehe: ${tarehe}\n\nMkuu wa Shule\n${kampuni}\n\nYAH: OMBI LA UDAHILI - ${nafasi}\n\nMheshimiwa,\n\nNinaomba nafasi ya kujiunga na ${kampuni} kwa ${nafasi}. Maelezo: ${maelezo}.\n\nNina nia ya kujifunza kwa bidii na kuheshimu sheria za shule.\n\nAsante kwa kuzingatia.\n\nWako mtiifu,\n${jina}`;
+else if(aina==="msamahaRafiki") out=`Kwa rafiki yangu,\n\nNinaandika kukuomba msamaha. ${maelezo}.\n\nSikutaka kukuudhi. Ninathamini urafiki wetu na niko tayari kusikiliza na kurekebisha. Asante kwa kuniwelewa.\n\nRafiki yako,\n${jina}`;
+else if(aina==="shukraniRafiki") out=`Kwa rafiki / mzazi wangu,\n\nNashukuru sana kwa msaada wako. ${maelezo}.\n\nUmenisaidia wakati nilihitaji sana. Ninathamini sana uwepo wako katika maisha yangu.\n\nAsante sana,\n${jina}`;
+else if(aina==="pongezi") out=`Hongera sana!\n\nNimefurahi sana kusikia habari za mafanikio yako - ${nafasi}. ${maelezo}.\n\nUmefanya kazi kubwa. Endelea hivyo hivyo, mafanikio zaidi yanakuja.\n\nHongera tena,\n${jina}`;
+else if(aina==="kuutiaMoyo") out=`Rafiki yangu,\n\nNajua wakati ni mgumu sasa. ${maelezo}.\n\nNiko hapa kukusikiliza. Uko na nguvu na utapita hili. Kama unahitaji msaada, usisite kuniambia.\n\nUko pamoja nami,\n${jina}`;
+document.getElementById('outDoc').innerText=out;
 }
-sasishaBaki();
-if(jinaMtumiaji){ historia=JSON.parse(localStorage.getItem(key("xuesheng_historia"))||"[]"); document.getElementById("loginBox").style.display="none"; document.getElementById("karibu").style.display="block"; document.getElementById("karibuJina").innerText="Karibu, "+jinaMtumiaji+"! 🌹"; }
-function ingia(){ let j=document.getElementById("jina").value.trim(); if(!j) return; jinaMtumiaji=j; localStorage.setItem("xuesheng_jina",j); historia=JSON.parse(localStorage.getItem(key("xuesheng_historia"))||"[]"); document.getElementById("loginBox").style.display="none"; document.getElementById("karibu").style.display="block"; document.getElementById("karibuJina").innerText="Karibu, "+j+"! 🌹"; sasishaBaki(); }
-function toka(){ localStorage.removeItem("xuesheng_jina"); jinaMtumiaji=""; document.getElementById("loginBox").style.display="block"; document.getElementById("karibu").style.display="none"; }
-function futaDataZote(){ if(confirm("Futa data YAKO tu? Data ya wengine haitafutwa.")){ localStorage.removeItem(key("xuesheng_historia")); localStorage.removeItem(key("xue_subs")); location.reload(); } }
-const mistari=["Yohana 3:16 - Mungu aliupenda ulimwengu.","Yeremia 29:11 - Mawazo ya amani.","Mithali 22:6 - Mlee mtoto.","Mathayo 6:33 - Tafuteni kwanza ufalme.","Wafilipi 4:13 - Nayaweza mambo yote.","Zaburi 23:1 - Bwana ndiye mchungaji wangu.","Lyoma - Kwimba - Majita - Mwanza - Nyumbani.","Bariadi - Tusisahau."];
-let idx=0; setInterval(()=>{idx=(idx+1)%mistari.length; document.getElementById("neno").innerText=mistari[idx];},15000);
-function badiliLugha(){ lang=document.getElementById("lugha").value; }
-function haraka(m){ document.getElementById("swali").value=m; uliza(); }
-function somaSauti(){ let u=new SpeechSynthesisUtterance(jibuMwisho); u.lang=lang==="zh"?"zh-CN":lang==="en"?"en-US":"sw-TZ"; u.rate=0.9; speechSynthesis.speak(u); }
-function semaSauti(){ if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){alert("Tumia kuandika.");return;} const Rec=window.SpeechRecognition||window.webkitSpeechRecognition; const r=new Rec(); r.lang=lang==="zh"?"zh-CN":lang==="en"?"en-US":"sw-TZ"; r.onresult=(e)=>{document.getElementById("swali").value=e.results[0][0].transcript; uliza();}; r.start(); }
-function taftutaGoogle(){ let q=document.getElementById("swali").value||"Waridi wa Kanda ya Ziwa"; window.open("https://www.google.com/search?q="+encodeURIComponent(q+" Tanzania Mwanza Lyoma"),"_blank"); }
-function taftutaYouTube(){ let q=document.getElementById("swali").value||"kilimo Tanzania"; window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(q+" Tanzania"),"_blank"); }
-
-// ====== AKILI MPYA - INAFIKIRI, HAIRUDII JIBU MOJA, HAIDANGANYI ======
-function chagua(arr, swali){
-  // Chagua jibu tofauti kila mara - hata device 2 zisipate jibu moja
-  let last = localStorage.getItem("last_"+swali) || "-1";
-  let i = Math.floor(Math.random()*arr.length);
-  if(arr.length>1 && String(i)===last) i=(i+1)%arr.length;
-  localStorage.setItem("last_"+swali, String(i));
-  return arr[i];
-}
-function pataJibu(swali){
-  let s = swali.toLowerCase().trim();
-  let urefu = document.getElementById("urefu").value;
-  let mwisho = "";
-  if(urefu==="fupi") mwisho = "\n\n(Muhtasari mfupi - Chagua 'Jibu la Kina' kwa maelezo zaidi)";
-  if(urefu==="kina") mwisho = "\n\n📌 KUMBUKA: Andika hizi kwenye kumbukumbu yako ili usisahau. Kama unahitaji maelezo zaidi, uliza swali linalofuata.";
-
-  // ENGLISH FIRST - ili "What's records" isijibu wakulima tena
-  if(s.includes("what is")||s.includes("what's")||s.includes("what are")||s.includes("how")||s.includes("explain")||s.includes("meaning")){
-    if(s.includes("record")) return chagua([
-      "📊 RECORDS mean: Writing down everything in your business. Example: Today I sold 10kg dagaa = 50,000 TZS. I spent 5,000 for transport. Profit = 45,000. Without records, you lose money without knowing.",
-      "📊 RECORDS / KUMBUKUMBU: It's your business memory. Write: What did you sell? How much? What did you spend? If you don't write, you will forget and lose profit.",
-      "📊 RECORDS: Think of it like a diary for money. Every day write: Sales, Expenses, Stock left. After 1 month, you will know if you are making profit or loss."
-    ], "record") + mwisho;
-    if(s.includes("farm")||s.includes("agric")) return "🌾 FARMING: Choose good seeds, good soil, fertilizer on time, weed twice. In Kiswahili: Chagua mbegu bora, weka mbolea, palilia mara 2.";
-    if(s.includes("business")) return chagua([
-      "💰 BUSINESS: Start with what you know. Write costs and profit. Don't eat your capital. Keep records every day.",
-      "💰 BUSINESS: Find a problem in Lyoma/Majita and solve it. If people need dagaa, sell dagaa. Price fairly, keep customers happy."
-    ], "business") + mwisho;
-    if(s.includes("chicken")) return "🐔 CHICKEN: Good food, clean water, vaccine for mdondo, clean house. In Kiswahili: Chakula bora, maji safi, chanjo ya mdondo.";
-    if(s.includes("fish")||s.includes("dagaa")) return "🐟 DAGAA: Use legal nets, dry well in sun, store dry. Price changes with season - ask at market Lyoma/Majita.";
-    return "Sorry, I don't know that one well in English yet. I'm still learning. Try asking in Kiswahili, or ask me about: Kilimo, Biashara, Kuku, Dagaa, Afya, Elimu, Kumbukumbu.\n\nSamahani, hilo kwa Kiingereza sijalifahamu vizuri bado. Jaribu kwa Kiswahili.";
-  }
-
-  // KISWAHILI - MAJIBU TOFAUTI KILA MARA
-  if(s.includes("habari")) return chagua(["Habari! 🌹 Mimi ni XUE SHENG AI, Waridi wa Kanda ya Ziwa. Leo niko vizuri, karibu uliza chochote - ni BURE!","Habari ya Lyoma! 🌹 Karibu sana. Mimi ni Waridi, nipo hapa kukusaidia. Uliza swali lako.","Habari yako! Nimefurahi kukuona leo. Uliza chochote kuhusu Kilimo, Biashara, Elimu - ni BURE."], "habari");
-  if(s.includes("kumbukumbu")||s.includes("rekodi")||s.includes("records")) return chagua([
-    "📊 KUMBUKUMBU:\nKumbukumbu ni kuandika kila kitu cha biashara yako.\n1. Leo umeuza nini? Sh ngapi?\n2. Umetumia pesa ngapi?\n3. Umesalia na stock gani?\nMfano: Leo nimeuza dagaa kilo 10 = 50,000 TZS. Nimetumia 5,000 usafiri. Faida = 45,000.\nBila kumbukumbu, utapoteza pesa bila kujua!",
-    "📊 KUMBUKUMBU NI KAMA KUMBUKUMBU YA AKILI:\nFikiria biashara yako ni kama shamba. Kama huandiki ulichopanda, hutajua ulichovuna.\nAndika kila siku: Mauzo, Matumizi, Deni.\nBaada ya mwezi 1, utajua kama una faida au hasara.",
-    "📊 KUMBUKUMBU - HATUA 3 RAHISI:\nHatua 1: Nunua daftari dogo la 500 TZS.\nHatua 2: Kila jioni andika: Nimeuza nini, nimepata ngapi, nimetumia ngapi.\nHatua 3: Jumapili angalia - umepata faida?\nHiyo ndiyo kumbukumbu. Rahisi!"
-  ], "kumbukumbu") + mwisho;
-  if(s.includes("mahindi")) return chagua([
-    "🌽 MAHINDI:\n1. Chagua mbegu bora za Mwanza.\n2. Panda mwanzo wa mvua.\n3. Weka DAP wakati wa kupanda, UREA baada ya wiki 3.\n4. Palilia mara 2 - wiki 2 na wiki 5.",
-    "🌽 MAHINDI - SIRI YA MAVUNO MAKUBWA:\nUdongo: Tifua vizuri, usipande kwenye maji yaliyotuama.\nMbolea: DAP ni kwa mizizi, UREA ni kwa majani.\nKupalilia: Ukichelewa kupalilia, magugu yanakula mbolea yako!",
-    "🌽 MAHINDI KWA MFANO WA LYOMA:\nLyoma udongo ni mzuri kwa mahindi. Panda mstari kwa mstari, nafasi 75cm x 30cm. Usipande mbegu nyingi shimo moja - 2 zinatosha."
-  ], "mahindi") + mwisho;
-  if(s.includes("kilimo")) return chagua(["🌾 KILIMO: Chagua zao linalofaa udongo wako. Tumia mbegu bora, mbolea, palilia kwa wakati. Kilimo ni biashara, sio adhabu.","🌾 KILIMO CHA KISASA: Usilime kwa mazoea. Pima udongo, chagua mbegu bora, weka mbolea kwa kipimo. Kilimo cha kisasa kinalipa kuliko cha zamani."], "kilimo") + mwisho;
-  if(s.includes("mifugo")||s.includes("ngombe")) return chagua(["🐄 MIFUGO: Maji safi kila siku, malisho ya kutosha, chanjo kwa wakati. Banda safi - usiweke ngombe kwenye tope.","🐄 MIFUGO - SIRI: Ngombe anayekula vizuri anakupa maziwa mengi. Mpe maji safi, chumvi ya mifugo, na umpeleke kwa daktari wa mifugo akigonjeka."], "mifugo") + mwisho;
-  if(s.includes("kuku")) return chagua(["🐔 KUKU: Chakula bora, maji safi, chanjo ya mdondo. Banda liwe kavu, sio joto kali.","🐔 KUKU WA MAYAI: Mpe chakula cha mayai (layers), maji safi kila siku, mwanga wa kutosha. Kuku mwenye stress hatagi mayai."], "kuku") + mwisho;
-  if(s.includes("uvuvi")||s.includes("dagaa")) return chagua(["🐟 UVUVI / DAGAA: Vua kwa nyavu halali, kausha dagaa vizuri juani, hifadhi pakavu. Bei inabadilika kulingana na msimu.","🐟 DAGAA - BIASHARA: Kausha vizuri, usichanganye na mchanga. Dagaa safi anapata bei nzuri sokoni Lyoma/Majita. Wateja wanarudi kwa dagaa safi."], "dagaa") + mwisho;
-  if(s.includes("malaria")) return chagua(["🦟 MALARIA: Mbu. Dalili: Homa, kutetemeka, kuumwa kichwa. Kinga: Chandarua, kuondoa maji yaliyotuama. Ukiumwa nenda kituo cha afya haraka.","🦟 MALARIA - USICHELEWE: Kama mtoto ana homa kali, mpeleke kituo cha afya siku hiyo hiyo. Malaria inatibika, lakini kuchelewa ni hatari."], "malaria") + mwisho;
-  if(s.includes("afya")) return "🏥 AFYA: Maji safi, chakula safi, osha mikono. Ukiumwa nenda kituo cha afya. Usijitibu mwenyewe kwa dawa za watu.";
-  if(s.includes("elimu")||s.includes("darasa")||s.includes("shule")) return chagua(["📚 ELIMU: Soma kila siku, andika muhtasari kwa maneno yako, uliza walimu usielewe. Swali la darasani ni BURE.","📚 ELIMU - SIRI YA KUFAULU: Usisome siku ya mtihani tu. Soma kidogo kila siku. Mwalimu akifundisha, andika - usisikilize tu."], "elimu") + mwisho;
-  if(s.includes("biashara")||s.includes("pesa")||s.includes("faida")) return chagua(["💰 BIASHARA: Anza na unachokijua. Andika gharama na faida. Usile mtaji. Weka kumbukumbu kila siku!","💰 BIASHARA - KANUNI 3:\n1. Usile mtaji - mtaji ni mama wa biashara.\n2. Weka kumbukumbu - bila kumbukumbu unapoteza pesa.\n3. Mteja ni mfalme - mhudumie vizuri arudi."], "biashara") + mwisho;
-  if(s.includes("biblia")) return chagua(["📖 BIBLIA: Yohana 3:16 - Maana Mungu aliupenda ulimwengu hivi, hata akamtoa Mwanawe wa pekee.","📖 BIBLIA: Yeremia 29:11 - Maana nayajua mawazo niwawazayo ninyi - mawazo ya amani, sio ya mabaya."], "biblia");
-  if(s.includes("lyoma")) return "🏡 LYOMA: Lyoma ni nyumbani. Mwanza, Kwimba, Majita. Waridi wa Kanda ya Ziwa anatoka hapa.";
-
-  // HAIJUI - SEMA UKWELI, USIDANGANYE
-  return "Samahani, swali hili sijalijua vizuri bado. 🌹\n\nSijui jibu sahihi, na sitaki kukudanganya. Lakini naweza kukusaidia haya ninayoyajua vizuri: Kilimo, Mahindi, Mifugo, Kuku, Dagaa, Afya, Malaria, Elimu, Biashara, Kumbukumbu (Records), Biblia.\n\nAndika swali lako kwa Kiswahili rahisi, mfano: 'Kumbukumbu ni nini?' au 'Kuku wanafugwaje?'\n\nKama ni swali la darasani, niambie darasa gani na somo gani - nitajaribu kukusaidia.";
-}
-function uliza(){ let swali=document.getElementById("swali").value.trim(); if(!swali){alert("Andika swali kwanza.");return;} let jibu=pataJibu(swali); jibuMwisho=jibu; let chat=document.getElementById("chat"); chat.innerHTML+='<p><span class="user">'+(jinaMtumiaji||"Wewe")+':</span> '+swali+'</p>'; chat.innerHTML+='<p><span class="ai">XUE SHENG:</span> '+jibu+'</p>'; chat.scrollTop=chat.scrollHeight; hifadhiHistoria(swali); document.getElementById("swali").value=""; }
-document.getElementById("swali").addEventListener("keypress",function(e){if(e.key==="Enter") uliza();});
-function hifadhiHistoria(swali){ if(!jinaMtumiaji) jinaMtumiaji="Mgeni"; historia.push({s:swali,t:new Date().toLocaleDateString()}); if(historia.length>50) historia.shift(); localStorage.setItem(key("xuesheng_historia"),JSON.stringify(historia)); }
-function onyeshaHistoria(){ let b=document.getElementById("historiaBox"); b.style.display=b.style.display==="none"?"block":"none"; if(historia.length===0){document.getElementById("historiaText").innerText="Bado hujauliza chochote.";return;} let counts={}; historia.forEach(h=>{let k=h.s.toLowerCase().split(" ")[0]; counts[k]=(counts[k]||0)+1;}); document.getElementById("historiaText").innerText="Umeuliza maswali "+historia.length; choraChart(counts); }
-function choraChart(counts){ let c=document.getElementById("chart"); let ctx=c.getContext("2d"); ctx.clearRect(0,0,520,180); let keys=Object.keys(counts).slice(0,6); let max=Math.max(...Object.values(counts),1); keys.forEach((k,i)=>{let h=(counts[k]/max)*130; ctx.fillStyle=["#ff4d6d","#00cc66","#ff66aa","#FF0000","#FFA500","#4285F4"][i]; ctx.fillRect(20+i*80,160-h,50,h); ctx.fillStyle="#000"; ctx.font="12px Arial"; ctx.fillText(k.substring(0,8),20+i*80,175); ctx.fillText(counts[k],35+i*80,150-h);}); }
-function futaHistoria(){ if(confirm("Futa historia YAKO?")){historia=[]; localStorage.removeItem(key("xuesheng_historia")); document.getElementById("historiaText").innerText="Historia imefutwa.";} }
-function angaliaMalipo(aina,beiJina){ if(kifurushiKipoHai(aina+"_month")||kifurushiKipoHai(aina+"_day")||kifurushiKipoHai("all_month")) return true; if(getCount("xue_"+aina) < LIMITS[aina]) return true; alert("Umemaliza za BURE leo za "+beiJina+". Lipia ili kuendelea. Maswali ni Bure, kutengeneza ndio kulipia. Muda wa kifurushi chako umeisha - lipa tena."); onyeshaKulipa(); return false; }
-
-// ====== PICHA + BACKGROUND MPYA ======
-let pichaAsili = null;
-function editPic(){ if(!angaliaMalipo("pic","Picha")) return; let f=document.getElementById("picInput").files[0]; if(!f){document.getElementById("picMsg").innerText="Chagua picha kwanza.";return;} let r=new FileReader(); r.onload=function(e){ let img=document.getElementById("preview"); img.src=e.target.result; img.style.display="block"; pichaAsili = e.target.result; let fl=document.getElementById("filterChaguo").value; if(fl==="waridi") img.style.filter="saturate(1.5) hue-rotate(300deg) brightness(1.1)"; else if(fl==="mwanga") img.style.filter="brightness(1.3) contrast(1.1)"; else if(fl==="nyeusi") img.style.filter="grayscale(1)"; else if(fl==="joto") img.style.filter="sepia(0.4) saturate(1.4)"; else img.style.filter="none"; addCount("xue_pic"); document.getElementById("picMsg").innerText="Picha imeeditwa! 🌹 Sasa chagua Background na bonyeza 'Badilisha Background'."; }; r.readAsDataURL(f); }
-function badilishaBackground(){
-  if(!pichaAsili){ document.getElementById("picMsg").innerText="Chagua picha kwanza, halafu chagua Background."; return; }
-  let bg = document.getElementById("bgChaguo").value;
-  if(bg==="none"){ document.getElementById("picMsg").innerText="Chagua Background kwanza - Ziwa, Shamba, Studio..."; return; }
-  let cv = document.getElementById("bgCanvas"); cv.style.display="block";
-  let ctx = cv.getContext("2d");
-  // Chora background
-  if(bg==="ziwa"){ let g=ctx.createLinearGradient(0,0,0,360); g.addColorStop(0,"#87CEEB"); g.addColorStop(0.6,"#4682B4"); g.addColorStop(1,"#1E90FF"); ctx.fillStyle=g; ctx.fillRect(0,0,520,360); ctx.fillStyle="#fff"; ctx.font="bold 20px Arial"; ctx.fillText("🌊 ZIWA VICTORIA - MWANZA",20,30); }
-  else if(bg==="shamba"){ let g=ctx.createLinearGradient(0,0,0,360); g.addColorStop(0,"#90EE90"); g.addColorStop(1,"#228B22"); ctx.fillStyle=g; ctx.fillRect(0,0,520,360); ctx.fillStyle="#fff"; ctx.font="bold 20px Arial"; ctx.fillText("🌾 SHAMBA LA KIJANI - LYOMA",20,30); }
-  else if(bg==="studio"){ ctx.fillStyle="#fff"; ctx.fillRect(0,0,520,360); ctx.fillStyle="#ff4d6d"; ctx.font="bold 20px Arial"; ctx.fillText("⬜ STUDIO - XUE SHENG AI",20,30); }
-  else if(bg==="mwanza"){ let g=ctx.createLinearGradient(0,0,0,360); g.addColorStop(0,"#FFA500"); g.addColorStop(1,"#FF6347"); ctx.fillStyle=g; ctx.fillRect(0,0,520,360); ctx.fillStyle="#fff"; ctx.font="bold 20px Arial"; ctx.fillText("🏙️ MJI WA MWANZA",20,30); }
-  else if(bg==="waridiBg"){ let g=ctx.createLinearGradient(0,0,0,360); g.addColorStop(0,"#ff4d6d"); g.addColorStop(1,"#ffb3c1"); ctx.fillStyle=g; ctx.fillRect(0,0,520,360); ctx.fillStyle="#fff"; ctx.font="bold 20px Arial"; ctx.fillText("🌹 WARIDI - PINKI",20,30); }
-  // Chora picha katikati kama studio - mteja anaonekana mbele ya background
-  let img = new Image(); img.onload=function(){ ctx.drawImage(img, 110, 60, 300, 220); ctx.fillStyle="rgba(255,255,255,0.9)"; ctx.font="bold 14px Arial"; ctx.fillStyle="#000"; ctx.fillText("XUE SHENG AI - Waridi wa Kanda ya Ziwa", 120, 320); document.getElementById("picMsg").innerText="✅ Background imebadilishwa kuwa: "+bg+"! Pakua sasa."; }; img.src=pichaAsili;
-}
-function downloadPic(){ let cv=document.getElementById("bgCanvas"); if(cv.style.display!=="none"){ let a=document.createElement("a"); a.href=cv.toDataURL("image/png"); a.download="Waridi-Picha-Background.png"; a.click(); return; } let img=document.getElementById("preview"); if(!img.src){alert("Edit picha kwanza.");return;} let a=document.createElement("a"); a.href=img.src; a.download="Waridi-Picha.png"; a.click(); }
-
-// ====== VIDEO HALISI INAYOCH EZA ======
-let videoInterval=null, videoRecorder=null, videoChunks=[];
-function makeVideo(){ if(!angaliaMalipo("vid","Video")) return; let s=document.getElementById("story").value.trim(); if(!s){document.getElementById("videoMsg").innerText="Andika story kwanza.";return;} let cv=document.getElementById("videoCanvas"); cv.style.display="block"; let ctx=cv.getContext("2d"); let frame=0; if(videoInterval) clearInterval(videoInterval); videoInterval=setInterval(()=>{ frame++; ctx.fillStyle="#ff4d6d"; ctx.fillRect(0,0,520,300); ctx.fillStyle="#fff"; ctx.font="bold 22px Arial"; ctx.fillText("🌹 XUE SHENG AI - Waridi",20,40); ctx.font="16px Arial"; let words=s.match(/.{1,45}/g)||[s]; words.slice(0,5).forEach((w,i)=>{ ctx.fillText(w,20,90+i*28); }); ctx.fillStyle="#FFD700"; let x = 20 + (frame*3 % 400); ctx.fillText("✨", x, 250); ctx.fillStyle="#fff"; ctx.fillText("Kanda ya Ziwa - Lyoma - Mwanza",20,280); },100); addCount("xue_vid"); document.getElementById("videoMsg").innerText="Video inacheza! ✅ Bonyeza 'Pakua Video' kuipakua."; }
-function chezaVideo(){ makeVideo(); }
-function pakuaVideo(){ let cv=document.getElementById("videoCanvas"); if(cv.style.display==="none"){ alert("Tengeneza video kwanza."); return; } try{ let stream = cv.captureStream(30); videoChunks=[]; videoRecorder = new MediaRecorder(stream, {mimeType:"video/webm"}); videoRecorder.ondataavailable=e=>{ if(e.data.size>0) videoChunks.push(e.data); }; videoRecorder.onstop=()=>{ let blob=new Blob(videoChunks,{type:"video/webm"}); let url=URL.createObjectURL(blob); let vp=document.getElementById("videoPlayer"); vp.src=url; vp.style.display="block"; vp.play(); let a=document.createElement("a"); a.href=url; a.download="Waridi-Video.webm"; a.click(); document.getElementById("videoMsg").innerText="✅ Video imepakuliwa!"; }; videoRecorder.start(); setTimeout(()=>{ videoRecorder.stop(); },3000); document.getElementById("videoMsg").innerText="⏳ Inarekodi video sekunde 3..."; }catch(e){ alert("Kifaa hiki hakiungi mkono kurekodi video. Piga screenshot ya video."); } }
-
-function tengenezaDoc(){ if(!angaliaMalipo("doc","Documents")) return; let aina=document.getElementById("docAina").value; let jina=document.getElementById("docJina").value.trim()||jinaMtumiaji||"Mteja"; let ma=document.getElementById("docMaelezo").value.trim(); if(!ma){alert("Andika maelezo.");return;} let kichwa={barua:"BARUA YA MAOMBI",cv:"WASIFU - CV",mpango:"MPANGO WA BIASHARA",mkataba:"MKATABA MFUPI"}[aina]; let txt=kichwa+"\n\nTarehe: "+new Date().toLocaleDateString("sw-TZ")+"\nJina: "+jina+"\n\n"+ma+"\n\nImetengenezwa na XUE SHENG AI - Waridi wa Kanda ya Ziwa - Mmiliki: "+CONFIG.mmiliki+"\nSahihi: __________________"; let dv=document.getElementById("docPreview"); dv.style.display="block"; dv.innerText=txt; addCount("xue_doc"); }
-function printDoc(){ let dv=document.getElementById("docPreview"); if(dv.style.display==="none"){alert("Tengeneza document kwanza.");return;} let w=window.open("","_blank"); w.document.write("<pre>"+dv.innerText+"</pre>"); w.print(); }
-function tengenezaTangazo(){ let jinaB=document.getElementById("adJinaBiashara").value.trim(); let bidhaa=document.getElementById("adBidhaa").value.trim(); let bei=document.getElementById("adBei").value.trim(); let mahali=document.getElementById("adMahali").value.trim(); let maelezo=document.getElementById("adMaelezo").value.trim(); if(!jinaB||!bidhaa){alert("Andika Jina la Biashara na Unachouza.");return;} if(!angaliaMalipo("ad","Tangazo")) return; let html="<h2>🌹 "+jinaB.toUpperCase()+" 🌹</h2><p style='font-size:20px;font-weight:bold;'>"+bidhaa+"</p><p style='background:#fff;padding:8px;border-radius:8px;display:inline-block;'>Bei: <b>"+(bei||"Wasiliana nasi")+"</b></p><p>📍 "+(mahali||"Kanda ya Ziwa")+"</p><p>"+(maelezo||"Karibu sana!")+"</p><p style='font-size:12px;'>XUE SHENG AI - Waridi wa Kanda ya Ziwa</p>"; let ap=document.getElementById("adPreview"); ap.style.display="block"; ap.innerHTML=html; document.getElementById("btnPrintAd").style.display="inline-block"; document.getElementById("adMsg").innerText="Tangazo limetengenezwa! ✅"; localStorage.setItem(key("xue_last_ad"),html); }
-function printTangazo(){ let html=localStorage.getItem(key("xue_last_ad")); if(!html){alert("Tengeneza tangazo kwanza.");return;} let w=window.open("","_blank"); w.document.write("<div style='text-align:center;font-family:Arial;padding:20px;background:#ffb3c1;'>"+html+"</div>"); w.print(); }
-function editMuziki(){ if(!angaliaMalipo("muz","Mziki")) return; let f=document.getElementById("muzInput").files[0]; if(!f){document.getElementById("muzMsg").innerText="Chagua faili la mziki kwanza.";return;} let url=URL.createObjectURL(f); let a=document.getElementById("muzAudio"); a.src=url; a.style.display="block"; let mt=document.getElementById("muzMtindo").value; if(mt==="haraka") a.playbackRate=1.25; else if(mt==="pole") a.playbackRate=0.8; else if(mt==="sautiKubwa") a.volume=1.0; else a.playbackRate=1.0; a.play(); addCount("xue_muz"); document.getElementById("muzMsg").innerText="Mziki umeeditwa! 🎵 Mtindo: "+mt; }
-function somaMuzikiUjumbe(){ let u=new SpeechSynthesisUtterance("Karibu Waridi wa Kanda ya Ziwa. Mziki wako umeeditwa na XUE SHENG AI. Asante kwa kutumia Waridi."); u.lang="sw-TZ"; speechSynthesis.speak(u); }
-function tengenezaSauti(){ if(!angaliaMalipo("sauti","Sauti ya Tangazo")) return; let t=document.getElementById("sautiText").value.trim(); if(!t){document.getElementById("sautiMsg").innerText="Andika maneno ya tangazo kwanza.";return;} let mt=document.getElementById("sautiMtindo").value; let u=new SpeechSynthesisUtterance(t); u.lang="sw-TZ"; if(mt==="haraka") u.rate=1.3; else u.rate=0.9; if(mt==="kiume") u.pitch=0.5; else u.pitch=1.2; speechSynthesis.speak(u); addCount("xue_sauti"); document.getElementById("sautiMsg").innerText="Sauti ya Tangazo imetengenezwa! 🎙️ Inasomwa sasa."; localStorage.setItem(key("xue_last_sauti"),t); }
-function pakuaSautiText(){ let t=localStorage.getItem(key("xue_last_sauti"))||document.getElementById("sautiText").value; if(!t){alert("Tengeneza sauti kwanza.");return;} let blob=new Blob(["SAUTI YA TANGAZO - XUE SHENG AI\n\n"+t],{type:"text/plain"}); let a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="Waridi-Sauti-Tangazo.txt"; a.click(); }
-function tengenezaLogo(){ let jina=document.getElementById("logoJina").value.trim(); let kauli=document.getElementById("logoKauli").value.trim(); if(!jina){alert("Andika Jina la Biashara.");return;} if(!angaliaMalipo("logo","Logo")) return; let rangi=document.getElementById("logoRangi").value; let col={waridi:"#ff4d6d",kijani:"#00cc66",bluu:"#4285F4",dhahabu:"#FFA500"}[rangi]; let cv=document.getElementById("logoCanvas"); cv.style.display="block"; let ctx=cv.getContext("2d"); ctx.fillStyle=col; ctx.fillRect(0,0,520,280); ctx.fillStyle="#fff"; ctx.font="bold 36px Arial"; ctx.textAlign="center"; ctx.fillText("🌹",260,70); ctx.fillText(jina.toUpperCase().substring(0,22),260,130); ctx.font="16px Arial"; ctx.fillText(kauli||"Waridi wa Kanda ya Ziwa",260,170); ctx.font="12px Arial"; ctx.fillText("XUE SHENG AI - Lyoma - Mwanza",260,230); document.getElementById("btnLogo").style.display="inline-block"; document.getElementById("logoMsg").innerText="Logo imetengenezwa! 🎨"; }
-function downloadLogo(){ let cv=document.getElementById("logoCanvas"); let a=document.createElement("a"); a.href=cv.toDataURL("image/png"); a.download="Waridi-Logo.png"; a.click(); }
-function tengenezaMwaliko(){ if(!angaliaMalipo("mwaliko","Mwaliko")) return; let aina=document.getElementById("mwalikoAina").value; let jina=document.getElementById("mwalikoJina").value.trim(); let tarehe=document.getElementById("mwalikoTarehe").value.trim(); let mahali=document.getElementById("mwalikoMahali").value.trim(); let uj=document.getElementById("mwalikoUjumbe").value.trim(); if(!jina){alert("Andika Jina.");return;} let html="<h2>💌 "+aina+" 💌</h2><p style='font-size:22px;font-weight:bold;'>"+jina+"</p><p>📅 "+(tarehe||"Tarehe itatangazwa")+"</p><p>📍 "+(mahali||"Kanda ya Ziwa")+"</p><p>"+(uj||"Karibuni sana!")+"</p><p style='font-size:12px;'>XUE SHENG AI - Waridi wa Kanda ya Ziwa 🌹</p>"; let p=document.getElementById("mwalikoPreview"); p.style.display="block"; p.innerHTML=html; document.getElementById("btnMwaliko").style.display="inline-block"; addCount("xue_mwaliko"); localStorage.setItem(key("xue_last_mwaliko"),html); }
-function printMwaliko(){ let html=localStorage.getItem(key("xue_last_mwaliko")); if(!html){alert("Tengeneza kadi kwanza.");return;} let w=window.open("","_blank"); w.document.write("<div style='text-align:center;font-family:Arial;padding:30px;background:#ffd6e0;'>"+html+"</div>"); w.print(); }
-function tengenezaPoster(){ let tukio=document.getElementById("posterTukio").value.trim(); let tarehe=document.getElementById("posterTarehe").value.trim(); let mahali=document.getElementById("posterMahali").value.trim(); let kiing=document.getElementById("posterKiingilio").value.trim(); if(!tukio){alert("Andika Tukio.");return;} if(!angaliaMalipo("poster","Poster")) return; let cv=document.getElementById("posterCanvas"); cv.style.display="block"; let ctx=cv.getContext("2d"); ctx.fillStyle="#000"; ctx.fillRect(0,0,520,320); ctx.fillStyle="#ff4d6d"; ctx.font="bold 28px Arial"; ctx.textAlign="center"; ctx.fillText("🌹 POSTER 🌹",260,50); ctx.fillStyle="#fff"; ctx.font="bold 22px Arial"; ctx.fillText(tukio.substring(0,30),260,110); ctx.font="16px Arial"; ctx.fillText("📅 "+(tarehe||""),260,160); ctx.fillText("📍 "+(mahali||""),260,195); ctx.fillStyle="#ffcc00"; ctx.fillText("Kiingilio: "+(kiing||"Bure"),260,240); ctx.fillStyle="#fff"; ctx.font="12px Arial"; ctx.fillText("XUE SHENG AI - Waridi wa Kanda ya Ziwa",260,290); document.getElementById("btnPoster").style.display="inline-block"; }
-function downloadPoster(){ let cv=document.getElementById("posterCanvas"); let a=document.createElement("a"); a.href=cv.toDataURL("image/png"); a.download="Waridi-Poster.png"; a.click(); }
-function tengenezaStatus(){ if(!angaliaMalipo("status","Status")) return; let t=document.getElementById("statusText").value.trim(); if(!t){alert("Andika maneno ya status.");return;} let mt=document.getElementById("statusMtindo").value; let emoji={waridi:"🌹❤️",mafanikio:"💪🔥",imani:"🙏✨",biashara:"💰📈"}[mt]; let txt=emoji+" "+t+" "+emoji+"\n\n#WaridiWaKandaYaZiwa #XUESHENGAI #Lyoma #Mwanza"; let p=document.getElementById("statusPreview"); p.style.display="block"; p.innerText=txt; document.getElementById("btnStatus").style.display="inline-block"; addCount("xue_status"); localStorage.setItem(key("xue_last_status"),txt); }
-function copyStatus(){ let t=localStorage.getItem(key("xue_last_status")); if(navigator.clipboard) navigator.clipboard.writeText(t); alert("Status imenakiliwa! Weka WhatsApp / TikTok."); }
-function tengenezaBirthday(){ if(!angaliaMalipo("birth","Birthday")) return; let jina=document.getElementById("birthJina").value.trim(); let umri=document.getElementById("birthUmri").value.trim(); let uj=document.getElementById("birthUjumbe").value.trim(); if(!jina){alert("Andika Jina la Birthday.");return;} let txt="🎂🎉 HAPPY BIRTHDAY "+jina.toUpperCase()+"! 🎉🎂\n\nUmri: "+(umri||"")+"\n\n"+(uj||"Mungu akubariki, ukue katika mafanikio na furaha!")+"\n\nKutoka kwa Waridi wa Kanda ya Ziwa 🌹\nXUE SHENG AI"; let p=document.getElementById("birthPreview"); p.style.display="block"; p.innerText=txt; let u=new SpeechSynthesisUtterance("Happy Birthday "+jina+"! Tunakutakia heri na mafanikio kutoka kwa Waridi wa Kanda ya Ziwa."); u.lang="sw-TZ"; speechSynthesis.speak(u); addCount("xue_birth"); }
-function onyeshaKulipa(){ document.getElementById("kulipaDetails").style.display="block"; document.getElementById("kulipaDetails").scrollIntoView({behavior:"smooth"}); }
-function thibitishaMalipo(){
-  let sms = document.getElementById("smsMuamala").value.trim();
-  let chaguo = document.getElementById("chaguoLipia").value;
-  let bei = BEI[chaguo];
-  if(!jinaMtumiaji){ alert("Ingia kwa jina lako kwanza ili malipo yako yahifadhiwe kwa jina lako - usichanganywe na mwingine."); return; }
-  if(sms.length < 20){ alert("Bandika SMS YOTE ya M-Pesa, sio code fupi tu."); return; }
-  let smsLow = sms.toLowerCase().replace(/,/g,"");
-  let nambaZote = sms.match(/\d+/g)||[];
-  let imepatikana = nambaZote.some(n=>parseInt(n)===bei);
-  if(!imepatikana){ alert("⚠️ SMS hii haionekani kuwa na kiasi cha "+bei+" TZS cha kifurushi ulichochagua ("+chaguo+"). Hakikisha umetuma kiasi sahihi."); return; }
-  // SMS moja - mtu mmoja tu - haiwezi kutumika tena na mtu mwingine
-  let usedGlobal = JSON.parse(localStorage.getItem("xue_used_sms_GLOBAL")||"[]");
-  let codeMatch = sms.match(/[A-Z0-9]{8,}/);
-  let codeId = codeMatch ? codeMatch[0] : sms.substring(0,40).replace(/\s+/g,"").toLowerCase();
-  let alama = sms.substring(0,40).replace(/\s+/g,"").toLowerCase() + "_" + jinaMtumiaji.toLowerCase();
-  if(usedGlobal.includes(codeId)){
-    alert("❌ Hii SMS imeshawahi kutumika na mteja mwingine! Kila SMS inatumika mara moja tu. Kama umelipa upya, bandika SMS MPYA. Kama una shida, mpigie David Manyama: "+CONFIG.nambaMalipo); return;
-  }
-  usedGlobal.push(codeId); usedGlobal.push(alama);
-  localStorage.setItem("xue_used_sms_GLOBAL", JSON.stringify(usedGlobal));
-  let subs = JSON.parse(localStorage.getItem(key("xue_subs"))||"{}");
-  let muda = chaguo.includes("_day") ? (24*60*60*1000) : (30*24*60*60*1000);
-  subs[chaguo] = Date.now() + muda;
-  localStorage.setItem(key("xue_subs"), JSON.stringify(subs));
-  localStorage.setItem(key("xue_last_pay"), JSON.stringify({chaguo:chaguo, bei:bei, sms:sms, tarehe:new Date().toLocaleString("sw-TZ"), jina:jinaMtumiaji, mmiliki:CONFIG.mmiliki}));
-  document.getElementById("malipoMsg").innerText="✅ Malipo yamepokelewa! "+jinaMtumiaji+" - Kifurushi: "+chaguo+" - Bei: "+bei+" TZS. Muda unaisha baada ya "+(chaguo.includes("_day")?"masaa 24":"siku 30")+". Tunacheki SMS kwenye "+CONFIG.nambaMalipo+" - "+CONFIG.mmiliki+".";
-  document.getElementById("payStatus2").innerHTML="Hali yako: <b style='color:green;'>✅ UMELIPA - "+chaguo+" | Maswali Bure ♾️</b>";
-  sasishaBaki();
-  alert("✅ Asante "+jinaMtumiaji+"! Malipo yamethibitishwa. Kifurushi chako: "+chaguo+" kimefunguliwa. Muda ukiisha kitajifunga chenyewe.");
-}
+function nakiliDoc(){let t=document.getElementById('outDoc').innerText;navigator.clipboard.writeText(t);alert("Imenakiliwa!")}
+function pakiaPicha(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);let img=document.getElementById('imgOut');img.src=url;img.style.display="block"}
+function editPicha(){let img=document.getElementById('imgOut');let b=document.getElementById('mwanga').value;let s=document.getElementById('ukubwa').value;img.style.filter=`brightness(${b}%)`;img.style.transform=`scale(${s/100})`}
+function badilishaBg(){document.getElementById('frame').style.background=document.getElementById('bg').value||"transparent"}
+function wekaLoc(){let loc=document.getElementById('loc').value||"Lyoma, Kwimba";let ma=document.getElementById('maelezoPicha').value||"";let o=document.getElementById('locOut');o.style.display="block";o.innerText=`📍 Location: ${loc}\n📝 Maelezo: ${ma}\n📅 ${new Date().toLocaleDateString("sw-TZ")} • Shenzhen ya TZ`}
+function pakiaVideo(e){let f=e.target.files[0];if(!f)return;let v=document.getElementById('vidOut');v.src=URL.createObjectURL(f);v.style.display="block"}
+function pakiaStoryPicha(e){let f=e.target.files[0];if(!f)return;let d=document.getElementById('storyPics');let img=document.createElement('img');img.src=URL.createObjectURL(f);img.className="preview";d.appendChild(img)}
+function chapishaStory(){let t=document.getElementById('sTitle').value||"Story Yangu";let b=document.getElementById('sBody').value||"Hakuna maelezo.";document.getElementById('outStory').innerText=`📖 ${t}\n\n${b}\n\n— Imeandikwa na Shenzhen ya TZ • Majita • Lyoma`}
+function onyeshaMajita(){let o=document.getElementById('outSimulizi');o.style.display="block";o.innerText=`📖 SIMULIZI YA MAJITA - Mji Unaokua Kama Shenzhen\n\nMajita ilikuwa kijiji kidogo karibu na Ziwa Victoria. Watu wake walikuwa wakulima na wavuvi. Kila asubuhi, vijana walibeba dagaa kwenda sokoni, wamama walipika, watoto walienda shule.\n\nSiku moja, kijana mmoja wa Majita aliyejulikana kama Baraka aliamua kutumia simu yake kujifunza kilimo cha kisasa na biashara mtandaoni. Akawafundisha wenzake. Wakaanza kuuza dagaa mtandaoni, wakaanza kilimo cha umwagiliaji.\n\nMiaka michache baadaye, Majita ikawa na soko kubwa, internet, na vijana wengi wanaojiajiri. Watu wakaanza kuiita Majita - Shenzhen ya TZ. Kwa sababu kama Shenzhen, Majita ilitoka kijijini na kuwa kituo cha teknolojia na biashara.\n\nSomo: Mabadiliko huanza na mtu mmoja aliyeamua kujifunza na kusaidia wenzake.`}
+function onyeshaLyoma(){let o=document.getElementById('outSimulizi');o.style.display="block";o.innerText=`📖 SIMULIZI YA LYOMA - Kijiji cha Bidii\n\nLyoma iko Kwimba, Mwanza. Ardhi yake ni nzuri, watu wake ni hodari. Kila familia ina shamba, kila nyumba ina ndoto.\n\nBinti mmoja wa Lyoma aliyejulikana kama Neema alipenda kusoma. Alisoma vitabu vya kilimo, akajifunza kupanda mahindi kwa njia ya kisasa. Akawafundisha wazazi wake, mavuno yakawa makubwa.\n\nBaadaye, Neema akafungua kikundi cha vijana cha kujifunza teknolojia. Wakajifunza kutumia simu kuuza mazao, kupata bei za soko, na kujifunza afya.\n\nLeo Lyoma inajulikana kama kijiji cha mfano. Watu wanasema Lyoma itakuwa Shenzhen ya TZ - kijiji kitakachokuwa kituo cha kilimo cha kisasa na elimu.\n\nSomo: Elimu + Bidii = Mabadiliko.`}
+function historia(x){document.getElementById('outHist').innerText=HIST[x]||"Chagua..."}
+function tengenezaStatus(){let k=document.getElementById('ainaStatus').value;document.getElementById('outStatus').innerText=STATUS_DATA[k].map((s,i)=>`${i+1}. ${s}`).join("\n")}
+function tengenezaTangazo(){let j=document.getElementById('tJinaBiashara').value||"Biashara Yangu";let b=document.getElementById('tBidhaa').value||"Bidhaa";let p=document.getElementById('tBei').value||"Bei nafuu";let m=document.getElementById('tMahali').value||"Lyoma";let s=document.getElementById('tSimu').value||"Simu";document.getElementById('outTangazo').innerText=`📢 ${j}\n\nTunauza: ${b}\nBei: ${p}\nMahali: ${m}\nSimu: ${s}\n\nKaribu sana! Huduma bora, bei nafuu.\n#ShenzhenYaTZ`}
 </script>
 </body>
 </html>
